@@ -62,13 +62,16 @@
     ・中央から広げる遅延 → stagger(0.08, { from: 'center' }) を使う
     （数値の delay が要るので stag(i, letters.length) のように呼び出す）
     */
+
     letters.forEach((letter, i) => {
-      animate(0, 1, {
-        duration: 0.5,
-        delay: stagger(0.08, { from: 'center' })(i, letters.length),
-        onUpdate: function (progress) {
-          letter.textContent = progress < 1 ? randomChar() : TARGET[i];
-        },
+      text.addEventListener('click', function () {
+        animate(0, 1, {
+          duration: 0.5,
+          delay: stagger(0.08, { from: 'center' })(i, letters.length),
+          onUpdate: function (progress) {
+            letter.textContent = progress < 1 ? randomChar() : TARGET[i];
+          },
+        });
       });
     });
 
